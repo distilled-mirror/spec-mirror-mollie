@@ -8872,6 +8872,20 @@ paths:
                       entity:
                         href: /v2/payment-links/pl_qng5gbbv8NAZ5gpM5ZYgx
                         type: application/hal+json
+        '400':
+          description: The request was made with an authentication method that is not supported by this endpoint.
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/error-response'
+              example:
+                status: 400
+                title: Bad Request
+                detail: Invalid Authorization header
+                _links:
+                  documentation:
+                    href: https://docs.mollie.com/overview/handling-errors
+                    type: text/html
         '401':
           $ref: '#/components/responses/401-unauthorized'
         '404':
@@ -9236,8 +9250,7 @@ paths:
       description: |-
         > 🚧 Beta feature
         >
-        > This feature is currently in early access, and the API structure may still change based on your feedback. To
-        > share feedback, contact [francesca.cacciani@mollie.com](mailto:francesca.cacciani@mollie.com).
+        > This feature is currently in early access, and the API structure may still change.
 
         Retrieve a paginated list of all pricing segments configured for your organization.
       parameters:
@@ -9333,8 +9346,7 @@ paths:
       description: |-
         > 🚧 Beta feature
         >
-        > This feature is currently in early access, and the API structure may still change based on your feedback. To
-        > share feedback, contact [francesca.cacciani@mollie.com](mailto:francesca.cacciani@mollie.com).
+        > This feature is currently in early access, and the API structure may still change.
 
         Creates a new pricing segment for your organization, so you can assign clients to it and override your base
         rates for them.
@@ -9454,8 +9466,7 @@ paths:
       description: |-
         > 🚧 Beta feature
         >
-        > This feature is currently in early access, and the API structure may still change based on your feedback. To
-        > share feedback, contact [francesca.cacciani@mollie.com](mailto:francesca.cacciani@mollie.com).
+        > This feature is currently in early access, and the API structure may still change.
 
         Retrieve a single pricing segment by its ID.
       responses:
@@ -9535,8 +9546,7 @@ paths:
       description: |-
         > 🚧 Beta feature
         >
-        > This feature is currently in early access, and the API structure may still change based on your feedback. To
-        > share feedback, contact [francesca.cacciani@mollie.com](mailto:francesca.cacciani@mollie.com).
+        > This feature is currently in early access, and the API structure may still change.
 
         Rename an existing pricing segment.
       requestBody:
@@ -9639,8 +9649,7 @@ paths:
       description: |-
         > 🚧 Beta feature
         >
-        > This feature is currently in early access, and the API structure may still change based on your feedback. To
-        > share feedback, contact [francesca.cacciani@mollie.com](mailto:francesca.cacciani@mollie.com).
+        > This feature is currently in early access, and the API structure may still change.
 
         Permanently delete a pricing segment. Clients assigned to this segment revert to your organization's base
         rates.
@@ -9687,8 +9696,7 @@ paths:
       description: |-
         > 🚧 Beta feature
         >
-        > This feature is currently in early access, and the API structure may still change based on your feedback. To
-        > share feedback, contact [francesca.cacciani@mollie.com](mailto:francesca.cacciani@mollie.com).
+        > This feature is currently in early access, and the API structure may still change.
 
         Retrieve the pricing rates specific to a pricing segment. A product with no rate override here falls back to
         your organization's base rate.
@@ -9802,8 +9810,7 @@ paths:
       description: |-
         > 🚧 Beta feature
         >
-        > This feature is currently in early access, and the API structure may still change based on your feedback. To
-        > share feedback, contact [francesca.cacciani@mollie.com](mailto:francesca.cacciani@mollie.com).
+        > This feature is currently in early access, and the API structure may still change.
 
         Update or create a rate override for a product within this pricing segment.
       parameters:
@@ -9885,8 +9892,7 @@ paths:
       description: |-
         > 🚧 Beta feature
         >
-        > This feature is currently in early access, and the API structure may still change based on your feedback. To
-        > share feedback, contact [francesca.cacciani@mollie.com](mailto:francesca.cacciani@mollie.com).
+        > This feature is currently in early access, and the API structure may still change.
 
         Reset the pricing rate for a product within this segment back to your organization's base rate.
       parameters:
@@ -9933,8 +9939,7 @@ paths:
       description: |-
         > 🚧 Beta feature
         >
-        > This feature is currently in early access, and the API structure may still change based on your feedback. To
-        > share feedback, contact [francesca.cacciani@mollie.com](mailto:francesca.cacciani@mollie.com).
+        > This feature is currently in early access, and the API structure may still change.
 
         Retrieve a paginated list of clients assigned to this pricing segment.
       parameters:
@@ -10030,8 +10035,7 @@ paths:
       description: |-
         > 🚧 Beta feature
         >
-        > This feature is currently in early access, and the API structure may still change based on your feedback. To
-        > share feedback, contact [francesca.cacciani@mollie.com](mailto:francesca.cacciani@mollie.com).
+        > This feature is currently in early access, and the API structure may still change.
 
         Retrieve a paginated list of the pricing rate for every product variant. Each rate is either your own
         override or Mollie's default rate, check `source` to tell which. These rates apply to every client that
@@ -10161,8 +10165,7 @@ paths:
       description: |-
         > 🚧 Beta feature
         >
-        > This feature is currently in early access, and the API structure may still change based on your feedback. To
-        > share feedback, contact [francesca.cacciani@mollie.com](mailto:francesca.cacciani@mollie.com).
+        > This feature is currently in early access, and the API structure may still change.
 
         Update the base pricing rate for a product variant. This rate applies to every client that isn't assigned to
         a pricing segment overriding it.
@@ -10245,8 +10248,7 @@ paths:
       description: |-
         > 🚧 Beta feature
         >
-        > This feature is currently in early access, and the API structure may still change based on your feedback. To
-        > share feedback, contact [francesca.cacciani@mollie.com](mailto:francesca.cacciani@mollie.com).
+        > This feature is currently in early access, and the API structure may still change.
 
         Reset the base pricing rate for a product variant back to Mollie's default pricing.
       parameters:
@@ -10292,8 +10294,7 @@ paths:
       description: |-
         > 🚧 Beta feature
         >
-        > This feature is currently in early access, and the API structure may still change based on your feedback. To
-        > share feedback, contact [francesca.cacciani@mollie.com](mailto:francesca.cacciani@mollie.com).
+        > This feature is currently in early access, and the API structure may still change.
 
         Retrieve a paginated list of your clients, including the pricing segment each one is assigned to. This is the
         same list as the [Clients API](list-clients), with pricing segment information embedded.
@@ -10439,8 +10440,7 @@ paths:
       description: |-
         > 🚧 Beta feature
         >
-        > This feature is currently in early access, and the API structure may still change based on your feedback. To
-        > share feedback, contact [francesca.cacciani@mollie.com](mailto:francesca.cacciani@mollie.com).
+        > This feature is currently in early access, and the API structure may still change.
 
         Retrieve the pricing rates that apply to a client. Check `source` to see whether each rate comes from a
         segment, your base rate, or Mollie's default.
@@ -10570,8 +10570,7 @@ paths:
       description: |-
         > 🚧 Beta feature
         >
-        > This feature is currently in early access, and the API structure may still change based on your feedback. To
-        > share feedback, contact [francesca.cacciani@mollie.com](mailto:francesca.cacciani@mollie.com).
+        > This feature is currently in early access, and the API structure may still change.
 
         Retrieve a single client by its ID, including the pricing segment it's assigned to. This is the same client
         as the [Clients API](get-client), with pricing segment information embedded.
@@ -10669,8 +10668,7 @@ paths:
       description: |-
         > 🚧 Beta feature
         >
-        > This feature is currently in early access, and the API structure may still change based on your feedback. To
-        > share feedback, contact [francesca.cacciani@mollie.com](mailto:francesca.cacciani@mollie.com).
+        > This feature is currently in early access, and the API structure may still change.
 
         Attach a client to a pricing segment, or pass `null` to detach them from their current segment. An attached
         client inherits that segment's pricing rates.
@@ -10750,8 +10748,7 @@ paths:
       description: |-
         > 🚧 Beta feature
         >
-        > This feature is currently in private beta, and the final specification may still change. To
-        > join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+        > This feature is currently in private beta, and the final specification may still change.
 
         Create a new invoice template for your organization.
       requestBody:
@@ -10880,8 +10877,7 @@ paths:
       description: |-
         > 🚧 Beta feature
         >
-        > This feature is currently in private beta, and the final specification may still change. To
-        > join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+        > This feature is currently in private beta, and the final specification may still change.
 
         Retrieve a paginated list of all invoice templates for your organization. If no invoice templates are available,
         the resulting array will be empty.
@@ -11021,8 +11017,7 @@ paths:
       description: |-
         > 🚧 Beta feature
         >
-        > This feature is currently in private beta, and the final specification may still change. To
-        > join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+        > This feature is currently in private beta, and the final specification may still change.
 
         Retrieve a single invoice template by its ID.
       responses:
@@ -11104,8 +11099,7 @@ paths:
       description: |-
         > 🚧 Beta feature
         >
-        > This feature is currently in private beta, and the final specification may still change. To
-        > join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+        > This feature is currently in private beta, and the final specification may still change.
 
         Update one or more fields of an invoice template. Fields that are omitted are left unchanged. Updating a template
         affects every client it is attached to.
@@ -11194,8 +11188,7 @@ paths:
       description: |-
         > 🚧 Beta feature
         >
-        > This feature is currently in private beta, and the final specification may still change. To
-        > join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+        > This feature is currently in private beta, and the final specification may still change.
 
         Delete an invoice template. All client billing configurations referencing it are detached from it as part of the
         same operation.
@@ -11257,8 +11250,7 @@ paths:
       description: |-
         > 🚧 Beta feature
         >
-        > This feature is currently in private beta, and the final specification may still change. To
-        > join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+        > This feature is currently in private beta, and the final specification may still change.
 
         Create a new tax scheme for your organization. A tax-scheme resource serves as a blueprint for defining a tax
         configuration applied to client fees.
@@ -11391,8 +11383,7 @@ paths:
       description: |-
         > 🚧 Beta feature
         >
-        > This feature is currently in private beta, and the final specification may still change. To
-        > join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+        > This feature is currently in private beta, and the final specification may still change.
 
         Retrieve a paginated list of all tax schemes for your organization. If no tax schemes are available, the
         resulting array will be empty.
@@ -11531,8 +11522,7 @@ paths:
       description: |-
         > 🚧 Beta feature
         >
-        > This feature is currently in private beta, and the final specification may still change. To
-        > join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+        > This feature is currently in private beta, and the final specification may still change.
 
         Retrieve a single tax scheme by its ID.
       responses:
@@ -11613,8 +11603,7 @@ paths:
       description: |-
         > 🚧 Beta feature
         >
-        > This feature is currently in private beta, and the final specification may still change. To
-        > join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+        > This feature is currently in private beta, and the final specification may still change.
 
         Replace the VAT configuration of a tax scheme. The full `transactionFees` object is required again — this
         endpoint does not merge partial updates into the existing configuration.
@@ -11709,8 +11698,7 @@ paths:
       description: |-
         > 🚧 Beta feature
         >
-        > This feature is currently in private beta, and the final specification may still change. To
-        > join the beta program, reach out to [partners@mollie.com](mailto:partners@mollie.com).
+        > This feature is currently in private beta, and the final specification may still change.
 
         Delete a tax scheme. A tax scheme that is currently attached to a client's billing configuration cannot be
         deleted — detach it first.
@@ -14714,7 +14702,7 @@ paths:
           content:
             application/hal+json:
               schema:
-                $ref: '#/components/schemas/payment-response'
+                $ref: '#/components/schemas/payment-response-embedded'
               examples:
                 get-payment-200-1:
                   $ref: '#/components/examples/get-payment'
@@ -18776,7 +18764,7 @@ paths:
           content:
             application/hal+json:
               schema:
-                $ref: '#/components/schemas/refund-response'
+                $ref: '#/components/schemas/refund-response-embedded'
               examples:
                 get-refund-200-1:
                   $ref: '#/components/examples/get-refund'
@@ -19372,7 +19360,7 @@ paths:
           content:
             application/hal+json:
               schema:
-                $ref: '#/components/schemas/entity-chargeback'
+                $ref: '#/components/schemas/entity-chargeback-embedded'
               examples:
                 get-chargeback-200-1:
                   summary: A single payment chargeback
@@ -20231,7 +20219,7 @@ paths:
           content:
             application/hal+json:
               schema:
-                $ref: '#/components/schemas/capture-response'
+                $ref: '#/components/schemas/capture-response-embedded'
               examples:
                 get-capture-200-1:
                   $ref: '#/components/examples/get-capture'
@@ -20411,6 +20399,21 @@ paths:
                     domainName: pay.example.org
                     displayName: Chuck Norris's Store
                     signature: 308006092a864886f7...8cc030ad3000000000000
+        '400':
+          description: The request contains issues, or was made with a test mode credential.
+          content:
+            application/hal+json:
+              schema:
+                $ref: '#/components/schemas/error-response'
+              example:
+                status: 400
+                title: Bad Request
+                detail: This API endpoint is only available in live mode and cannot be accessed in test mode.
+                field: testmode
+                _links:
+                  documentation:
+                    href: https://docs.mollie.com/overview/handling-errors
+                    type: text/html
         '401':
           $ref: '#/components/responses/401-unauthorized'
         '422':
@@ -42320,6 +42323,45 @@ components:
                   items:
                     $ref: '#/components/schemas/method'
         - $ref: '#/components/schemas/extra-parameter-parameters'
+    payment-response-embedded:
+      type: object
+      required:
+        - resource
+        - id
+        - mode
+        - createdAt
+        - amount
+        - description
+        - status
+        - profileId
+        - sequenceType
+        - _links
+      allOf:
+        - $ref: '#/components/schemas/payment-response'
+        - type: object
+          properties:
+            _embedded:
+              type: object
+              description: |-
+                An object with the embedded resources you requested via the `embed` query string parameter. Only present
+                when the `embed` parameter was used.
+              readOnly: true
+              properties:
+                captures:
+                  type: array
+                  description: The captures created for this payment. Only present when `embed=captures` is requested.
+                  items:
+                    $ref: '#/components/schemas/capture-response'
+                refunds:
+                  type: array
+                  description: The refunds created for this payment. Only present when `embed=refunds` is requested.
+                  items:
+                    $ref: '#/components/schemas/refund-response'
+                chargebacks:
+                  type: array
+                  description: The chargebacks created for this payment. Only present when `embed=chargebacks` is requested.
+                  items:
+                    $ref: '#/components/schemas/entity-chargeback'
     description:
       type: string
       description: |-
@@ -43482,6 +43524,84 @@ components:
         - type: object
           required:
             - amount
+    refund-response-embedded:
+      type: object
+      required:
+        - resource
+        - id
+        - mode
+        - createdAt
+        - amount
+        - description
+        - status
+        - paymentId
+        - metadata
+        - _links
+      allOf:
+        - $ref: '#/components/schemas/refund-response'
+        - type: object
+          properties:
+            _embedded:
+              type: object
+              description: |-
+                An object with the embedded resources you requested via the `embed` query string parameter. Only present
+                when the `embed` parameter was used.
+              readOnly: true
+              properties:
+                payment:
+                  allOf:
+                    - $ref: '#/components/schemas/payment-response'
+                    - description: The payment this refund was created for. Only present when `embed=payment` is requested.
+    entity-chargeback-embedded:
+      type: object
+      required:
+        - resource
+        - id
+        - amount
+        - createdAt
+        - paymentId
+        - _links
+      allOf:
+        - $ref: '#/components/schemas/entity-chargeback'
+        - type: object
+          properties:
+            _embedded:
+              type: object
+              description: |-
+                An object with the embedded resources you requested via the `embed` query string parameter. Only present
+                when the `embed` parameter was used.
+              readOnly: true
+              properties:
+                payment:
+                  allOf:
+                    - $ref: '#/components/schemas/payment-response'
+                    - description: The payment this chargeback was issued for. Only present when `embed=payment` is requested.
+    capture-response-embedded:
+      type: object
+      required:
+        - resource
+        - id
+        - mode
+        - amount
+        - status
+        - createdAt
+        - paymentId
+        - _links
+      allOf:
+        - $ref: '#/components/schemas/capture-response'
+        - type: object
+          properties:
+            _embedded:
+              type: object
+              description: |-
+                An object with the embedded resources you requested via the `embed` query string parameter. Only present
+                when the `embed` parameter was used.
+              readOnly: true
+              properties:
+                payment:
+                  allOf:
+                    - $ref: '#/components/schemas/payment-response'
+                    - description: The payment this capture was created for. Only present when `embed=payment` is requested.
     entity-session-2:
       type: object
       additionalProperties: true
